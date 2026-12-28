@@ -33,7 +33,7 @@
             gold: {
               300: '#fde047',
               400: '#facc15',
-              500: '#d4af37',
+              500: '#eab308',
               600: '#b89428'
             }
           }
@@ -69,7 +69,7 @@
       background-repeat: repeat;
     }
 
-    /* Recuadros en negro translúcido con alto contraste */
+    /* Tarjetas translúcidas con blur y alto contraste */
     .card-dark {
       background: rgba(12, 14, 18, 0.58);
       backdrop-filter: blur(4px);
@@ -79,13 +79,13 @@
     }
 
     .card-solid-dark {
-      background: rgba(10, 12, 16, 0.92);
+      background: rgba(10, 12, 16, 0.94);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      border: 1px solid rgba(250, 204, 21, 0.42);
     }
 
-    /* Login aislado */
+    /* Login completamente aislado */
     #login-screen {
       position: fixed;
       inset: 0;
@@ -100,7 +100,7 @@
       overflow-y: auto;
     }
 
-    /* App principal oculta hasta iniciar sesión */
+    /* App principal oculta hasta login */
     #app {
       display: none;
       width: 100vw;
@@ -111,7 +111,7 @@
       flex-direction: column;
     }
 
-    /* Safe-Area Fix para iPad Safari y GitHub Pages */
+    /* Safe-Area para iPad Safari y GitHub Pages */
     #view-pos {
       min-height: 0;
       height: 100%;
@@ -149,7 +149,7 @@
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
     }
 
-    /* Sidebar colapsable */
+    /* Sidebar colapsable con fondo mecánico vertical completo */
     #sidebar {
       position: fixed;
       top: 0;
@@ -160,13 +160,13 @@
       background-color: #07090d;
       background-image:
         linear-gradient(180deg, rgba(7, 9, 13, 0.72) 0%, rgba(7, 9, 13, 0.52) 50%, rgba(7, 9, 13, 0.78) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 760' preserveAspectRatio='xMinYMid slice'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Llave de copa superior --%3E%3Cg transform='translate(-10,48) rotate(-32)'%3E%3Cpath d='M0,18 L120,18 L120,38 L0,38 Z'/%3E%3Ccircle cx='138' cy='28' r='26'/%3E%3Ccircle cx='138' cy='28' r='14'/%3E%3Cline x1='16' y1='24' x2='106' y2='24'/%3E%3Cline x1='16' y1='32' x2='106' y2='32'/%3E%3C/g%3E%3C!-- Pistón superior --%3E%3Cg transform='translate(-8,175) rotate(-28)'%3E%3Crect x='50' y='0' width='64' height='58' rx='6'/%3E%3Cline x1='50' y1='13' x2='114' y2='13'/%3E%3Cline x1='50' y1='22' x2='114' y2='22'/%3E%3Ccircle cx='82' cy='40' r='9'/%3E%3Cpath d='M70,58 L62,118 L102,118 L94,58 Z'/%3E%3C/g%3E%3C!-- Llave fija superior --%3E%3Cg transform='translate(28,290) rotate(-36)'%3E%3Cpath d='M0,12 L130,12 L130,28 L0,28 Z'/%3E%3Cpath d='M130,2 C158,-10 186,2 190,20 C176,22 162,16 154,20 C162,24 176,18 190,20 C186,38 158,50 130,38'/%3E%3C/g%3E%3C!-- Bujía central --%3E%3Cg transform='translate(-4,335)'%3E%3Crect x='0' y='16' width='46' height='68' rx='6'/%3E%3Cline x1='0' y1='36' x2='46' y2='36'/%3E%3Cline x1='0' y1='64' x2='46' y2='64'/%3E%3Crect x='46' y='24' width='86' height='52' rx='4'/%3E%3Cline x1='60' y1='24' x2='60' y2='76'/%3E%3Cline x1='74' y1='24' x2='74' y2='76'/%3E%3Cline x1='88' y1='24' x2='88' y2='76'/%3E%3Cline x1='102' y1='24' x2='102' y2='76'/%3E%3Cline x1='116' y1='24' x2='116' y2='76'/%3E%3Cpath d='M132,36 L146,36 L146,64 L132,64'/%3E%3Cpath d='M146,50 L166,50 L166,68 L148,68'/%3E%3C/g%3E%3C!-- Llave fija inferior --%3E%3Cg transform='translate(28,452) rotate(36)'%3E%3Cpath d='M0,12 L130,12 L130,28 L0,28 Z'/%3E%3Cpath d='M130,2 C158,-10 186,2 190,20 C176,22 162,16 154,20 C162,24 176,18 190,20 C186,38 158,50 130,38'/%3E%3C/g%3E%3C!-- Pistón inferior --%3E%3Cg transform='translate(-8,548) rotate(28)'%3E%3Crect x='50' y='0' width='64' height='58' rx='6'/%3E%3Cline x1='50' y1='13' x2='114' y2='13'/%3E%3Cline x1='50' y1='22' x2='114' y2='22'/%3E%3Ccircle cx='82' cy='40' r='9'/%3E%3Cpath d='M70,58 L62,118 L102,118 L94,58 Z'/%3E%3C/g%3E%3C!-- Llave de copa inferior --%3E%3Cg transform='translate(-10,665) rotate(32)'%3E%3Cpath d='M0,18 L120,18 L120,38 L0,38 Z'/%3E%3Ccircle cx='138' cy='28' r='26'/%3E%3Ccircle cx='138' cy='28' r='14'/%3E%3Cline x1='16' y1='24' x2='106' y2='24'/%3E%3Cline x1='16' y1='32' x2='106' y2='32'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 760' preserveAspectRatio='xMinYMid slice'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(-10,48) rotate(-32)'%3E%3Cpath d='M0,18 L120,18 L120,38 L0,38 Z'/%3E%3Ccircle cx='138' cy='28' r='26'/%3E%3Ccircle cx='138' cy='28' r='14'/%3E%3Cline x1='16' y1='24' x2='106' y2='24'/%3E%3Cline x1='16' y1='32' x2='106' y2='32'/%3E%3C/g%3E%3Cg transform='translate(-8,175) rotate(-28)'%3E%3Crect x='50' y='0' width='64' height='58' rx='6'/%3E%3Cline x1='50' y1='13' x2='114' y2='13'/%3E%3Cline x1='50' y1='22' x2='114' y2='22'/%3E%3Ccircle cx='82' cy='40' r='9'/%3E%3Cpath d='M70,58 L62,118 L102,118 L94,58 Z'/%3E%3C/g%3E%3Cg transform='translate(28,290) rotate(-36)'%3E%3Cpath d='M0,12 L130,12 L130,28 L0,28 Z'/%3E%3Cpath d='M130,2 C158,-10 186,2 190,20 C176,22 162,16 154,20 C162,24 176,18 190,20 C186,38 158,50 130,38'/%3E%3C/g%3E%3Cg transform='translate(-4,335)'%3E%3Crect x='0' y='16' width='46' height='68' rx='6'/%3E%3Cline x1='0' y1='36' x2='46' y2='36'/%3E%3Cline x1='0' y1='64' x2='46' y2='64'/%3E%3Crect x='46' y='24' width='86' height='52' rx='4'/%3E%3Cline x1='60' y1='24' x2='60' y2='76'/%3E%3Cline x1='74' y1='24' x2='74' y2='76'/%3E%3Cline x1='88' y1='24' x2='88' y2='76'/%3E%3Cline x1='102' y1='24' x2='102' y2='76'/%3E%3Cline x1='116' y1='24' x2='116' y2='76'/%3E%3Cpath d='M132,36 L146,36 L146,64 L132,64'/%3E%3Cpath d='M146,50 L166,50 L166,68 L148,68'/%3E%3C/g%3E%3Cg transform='translate(28,452) rotate(36)'%3E%3Cpath d='M0,12 L130,12 L130,28 L0,28 Z'/%3E%3Cpath d='M130,2 C158,-10 186,2 190,20 C176,22 162,16 154,20 C162,24 176,18 190,20 C186,38 158,50 130,38'/%3E%3C/g%3E%3Cg transform='translate(-8,548) rotate(28)'%3E%3Crect x='50' y='0' width='64' height='58' rx='6'/%3E%3Cline x1='50' y1='13' x2='114' y2='13'/%3E%3Cline x1='50' y1='22' x2='114' y2='22'/%3E%3Ccircle cx='82' cy='40' r='9'/%3E%3Cpath d='M70,58 L62,118 L102,118 L94,58 Z'/%3E%3C/g%3E%3Cg transform='translate(-10,665) rotate(32)'%3E%3Cpath d='M0,18 L120,18 L120,38 L0,38 Z'/%3E%3Ccircle cx='138' cy='28' r='26'/%3E%3Ccircle cx='138' cy='28' r='14'/%3E%3Cline x1='16' y1='24' x2='106' y2='24'/%3E%3Cline x1='16' y1='32' x2='106' y2='32'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: left center;
       background-repeat: no-repeat;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-right: 1px solid rgba(212, 175, 55, 0.35);
+      border-right: 1px solid rgba(250, 204, 21, 0.35);
       transform: translateX(-100%);
       transition: transform 0.25s ease;
       display: flex;
@@ -194,7 +194,6 @@
       margin-left: auto;
       flex-shrink: 0;
     }
-    #sidebar.open { transform: translateX(0); }
 
     #sidebar-backdrop {
       position: fixed;
@@ -216,23 +215,23 @@
       writing-mode: vertical-rl;
       text-orientation: mixed;
       letter-spacing: 0.14em;
-      background: linear-gradient(180deg, #facc15 0%, #d4af37 100%);
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
       color: #050608;
       font-weight: 800;
       font-size: 11px;
       padding: 12px 6px;
       border-radius: 0 10px 10px 0;
-      box-shadow: 2px 4px 16px rgba(212, 175, 55, 0.45);
+      box-shadow: 2px 4px 16px rgba(250, 204, 21, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-left: none;
       cursor: pointer;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #fde047 0%, #d4af37 60%, #b89428 100%);
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
       color: #050608;
       font-weight: 800;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.32);
       transition: transform 0.1s ease, filter 0.15s ease;
     }
     .btn-gold:active { transform: scale(0.98); filter: brightness(0.95); }
@@ -258,27 +257,65 @@
     }
     .pos-product-card:active { transform: scale(0.97); }
 
+    /* Cuadro 1:1 para fotos de productos en POS Venta */
     .pos-product-img-wrap {
-      flex: 1 1 auto;
-      min-height: 68px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 150px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 4px;
-      border-radius: 0.6rem;
-      background: rgba(255, 255, 255, 0.03);
+      padding: 0;
+      border-radius: 0.7rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .pos-product-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 0.45rem;
+      object-position: center center;
+    }
+
+    /* Marco cuadrado 1:1 del editor interactivo de recorte */
+    .crop-stage-1x1 {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 0.9rem;
+      background: #050608;
+      border: 2px solid rgba(250, 204, 21, 0.75);
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .crop-stage-1x1:active { cursor: grabbing; }
+    .crop-stage-1x1 img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: none;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+    .crop-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(250, 204, 21, 0.35); border-radius: 99px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -325,7 +362,7 @@
       </div>
       <p class="text-center text-xs text-gray-300 mb-5">Sistema de Facturación • Vehículos y Motos</p>
 
-      <form id="login-form" onsubmit="window.handleLogin(event); return false;" class="space-y-3.5">
+      <form id="login-form" onsubmit="return window.handleLogin(event);" class="space-y-3.5">
         <div>
           <label for="loginUser" class="block text-[11px] font-bold text-gray-200 tracking-wider uppercase mb-1">Usuario</label>
           <div class="relative">
@@ -378,7 +415,7 @@
 
         <p id="login-error" class="hidden text-center text-xs font-semibold text-red-400 bg-red-950/60 border border-red-500/35 rounded-lg py-1.5 px-2"></p>
 
-        <button type="submit" onclick="window.handleLogin(event)" class="w-full py-3 rounded-xl btn-gold text-sm flex items-center justify-center gap-2 mt-1">
+        <button type="submit" onclick="return window.handleLogin(event);" class="w-full py-3 rounded-xl btn-gold text-sm flex items-center justify-center gap-2 mt-1">
           <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
         </button>
       </form>
@@ -480,7 +517,6 @@
     <main class="flex-1 min-h-0 overflow-hidden relative">
       <!-- 1. POS VENTA -->
       <section id="view-pos" class="module-view flex flex-col md:flex-row gap-2.5 p-2.5 overflow-hidden">
-        <!-- Columna izquierda: Búsqueda, categorías, productos 4x2 y paginación -->
         <div class="pos-left-col flex-1 md:w-[68%] min-w-0 gap-2 overflow-hidden">
           <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
             <div class="relative flex-1 min-w-[140px]">
@@ -516,7 +552,6 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Ticket de Venta -->
         <div class="pos-ticket-panel md:w-[32%] md:min-w-[290px] md:max-w-[380px] shrink-0 card-dark rounded-2xl p-3 gap-2 overflow-hidden">
           <div class="flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
@@ -771,7 +806,6 @@
           </div>
         </div>
 
-        <!-- Filtros de Reportes: 2 Calendarios + Usuario + Método de Pago -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 card-dark rounded-xl p-3 text-xs">
           <div>
             <label for="rep-date-from" class="block text-[10px] font-bold text-gold-300 uppercase tracking-wider mb-1">
@@ -805,7 +839,7 @@
               <option value="ALL">Todos los métodos</option>
               <option value="Efectivo">Efectivo</option>
               <option value="Tarjeta">Tarjeta</option>
-              <option value="Transferencia">Transferencia (Todos los bancos)</option>
+              <option value="Transferencia">Transferencia (Todos)</option>
               <option value="Transferencia:BHD">Transferencia (BHD)</option>
               <option value="Transferencia:Reservas">Transferencia (Reservas)</option>
               <option value="Transferencia:Popular">Transferencia (Popular)</option>
@@ -831,7 +865,6 @@
           </div>
         </div>
 
-        <!-- Tabla de desglose de ventas filtradas -->
         <div class="card-dark rounded-2xl overflow-auto">
           <div class="p-3 border-b border-white/10 flex items-center justify-between">
             <h3 class="text-xs font-extrabold text-gold-300 uppercase tracking-wider">Desglose de Ventas Filtradas</h3>
@@ -948,8 +981,8 @@
         <input id="prod-photo-camera" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleProductImageSelect(event)" />
 
         <div class="p-3 rounded-xl bg-obsidian-900/80 border border-gold-500/30 flex items-center gap-3">
-          <div class="relative w-20 h-20 rounded-xl bg-obsidian-800 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
-            <img id="prod-image-preview" src="" alt="Vista previa" class="w-full h-full object-cover hidden" />
+          <div class="relative w-24 h-24 aspect-square rounded-xl bg-obsidian-800 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
+            <img id="prod-image-preview" src="" alt="Vista previa" class="w-full h-full object-cover object-center hidden" />
             <span id="prod-image-emoji-fallback" class="text-3xl">⚙️</span>
           </div>
           <div class="flex-1 space-y-2">
@@ -967,7 +1000,7 @@
                 <i class="fa-solid fa-trash-can"></i> Quitar
               </button>
             </div>
-            <p class="text-[10px] text-gray-400">Se guarda comprimida en localStorage (máx. 480px).</p>
+            <p class="text-[10px] text-gray-400">Al subir o tomar foto se abre el recorte cuadrado 1:1 (512×512).</p>
           </div>
         </div>
 
@@ -1060,6 +1093,7 @@
     </div>
   </div>
 
+  <!-- MODAL COBRAR ORDEN -->
   <div id="modal-checkout" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
     <div class="w-full max-w-sm card-solid-dark rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between">
@@ -1102,39 +1136,93 @@
     </div>
   </div>
 
-  <!-- MODAL CONFIRMAR ANULACIÓN DE TICKET -->
-  <div id="modal-void-confirm" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
-    <div class="w-full max-w-sm card-solid-dark rounded-2xl p-5 space-y-3">
+  <!-- MODAL CONFIRMAR ANULACIÓN -->
+  <div id="modal-void-confirm" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
+    <div class="w-full max-w-sm card-solid-dark rounded-2xl p-5 space-y-3 border border-red-500/50">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-red-400"><i class="fa-solid fa-triangle-exclamation"></i> Anular Ticket</h3>
+        <h3 class="text-sm font-extrabold text-red-400 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Anular Ticket</h3>
         <button type="button" onclick="closeModal('modal-void-confirm')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p id="void-confirm-text" class="text-xs text-gray-200"></p>
+      <p id="void-confirm-text" class="text-xs text-gray-200 leading-relaxed"></p>
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="closeModal('modal-void-confirm')" class="py-2 rounded-xl bg-obsidian-800 border border-white/15 text-gray-200 text-xs font-bold">Cancelar</button>
-        <button type="button" onclick="confirmVoidSale()" class="py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Sí, Anular</button>
+        <button type="button" onclick="closeModal('modal-void-confirm')" class="py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-gray-200 text-xs font-bold">Cancelar</button>
+        <button type="button" onclick="confirmVoidSale()" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold">Sí, Anular</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL VISTA PREVIA CIERRE DE CAJA (58mm / 80mm) -->
+  <!-- MODAL TICKET CIERRE DE CAJA (58mm / 80mm) -->
   <div id="modal-close-caja-ticket" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
     <div class="w-full max-w-md card-solid-dark rounded-2xl p-5 space-y-3 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-gold-300"><i class="fa-solid fa-receipt"></i> Ticket de Cierre de Caja</h3>
+        <h3 class="text-sm font-extrabold text-gold-300 flex items-center gap-2"><i class="fa-solid fa-receipt"></i> Ticket de Cierre de Caja</h3>
         <button type="button" onclick="closeModal('modal-close-caja-ticket')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="flex items-center justify-between gap-2 text-xs">
-        <span class="text-gray-300 font-semibold">Tamaño de impresora:</span>
-        <div class="flex gap-1.5">
-          <button type="button" id="close-paper-58" onclick="setCloseTicketPaper('58mm')" class="px-3 py-1 rounded-lg border font-bold">58mm</button>
-          <button type="button" id="close-paper-80" onclick="setCloseTicketPaper('80mm')" class="px-3 py-1 rounded-lg border font-bold">80mm</button>
+      <div class="flex items-center justify-center gap-2 text-xs">
+        <span class="text-gray-300">Formato:</span>
+        <button type="button" id="close-paper-58" onclick="setCloseTicketPaper('58mm')" class="px-3 py-1 rounded-lg border font-bold bg-obsidian-800 text-gray-300 border-white/15">58mm</button>
+        <button type="button" id="close-paper-80" onclick="setCloseTicketPaper('80mm')" class="px-3 py-1 rounded-lg border font-bold bg-gold-400 text-black border-gold-300">80mm</button>
+      </div>
+      <div id="close-caja-preview-box" class="bg-white text-black rounded-xl p-3 shadow-inner overflow-x-auto"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeModal('modal-close-caja-ticket')" class="py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-gray-200 text-xs font-bold">Cerrar</button>
+        <button type="button" onclick="printLastCloseCajaTicket()" class="py-2.5 rounded-xl btn-gold text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-print"></i> Imprimir Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITOR INTERACTIVO DE RECORTE 1:1 -->
+  <div id="modal-crop-1x1" class="hidden fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-3">
+    <div class="w-full max-w-md card-solid-dark rounded-2xl p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-gold-300 flex items-center gap-2">
+            <i class="fa-solid fa-crop-simple"></i> Centrar y Recortar Foto (1:1)
+          </h3>
+          <p class="text-[10px] text-gray-300">Arrastra para centrar el repuesto y ajusta el zoom.</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-crop-1x1')" class="text-gray-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="crop-stage" class="crop-stage-1x1">
+        <img id="crop-source-img" src="" alt="Recorte 1:1" />
+        <div class="crop-grid-overlay"></div>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <label for="crop-zoom-slider" class="text-gray-200 font-semibold shrink-0">
+            <i class="fa-solid fa-magnifying-glass-plus text-gold-400 mr-1"></i> Zoom
+          </label>
+          <input id="crop-zoom-slider" type="range" min="1" max="3" step="0.02" value="1"
+            oninput="setCropZoom(this.value)" class="flex-1 accent-yellow-400" />
+          <span id="crop-zoom-label" class="text-gold-300 font-bold w-11 text-right">100%</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="centerCropImage('cover')"
+            class="py-2 px-3 rounded-xl bg-obsidian-800 hover:bg-gold-500/20 border border-gold-500/40 text-gold-300 font-bold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-crosshairs"></i> Centrar
+          </button>
+          <button type="button" onclick="centerCropImage('contain')"
+            class="py-2 px-3 rounded-xl bg-obsidian-800 hover:bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-expand"></i> Ajustar completo
+          </button>
         </div>
       </div>
-      <div id="close-caja-preview-box" class="bg-white text-black rounded-xl p-3 font-mono text-[11px] overflow-auto max-h-80"></div>
-      <button type="button" onclick="printLastCloseCajaTicket()" class="w-full py-2.5 rounded-xl btn-gold text-xs flex items-center justify-center gap-2">
-        <i class="fa-solid fa-print"></i> Imprimir Ticket de Cierre
-      </button>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-crop-1x1')"
+          class="py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-gray-200 text-xs font-bold">
+          Cancelar
+        </button>
+        <button type="button" onclick="applyCrop1x1()"
+          class="py-2.5 rounded-xl btn-gold text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-check"></i> Aplicar recorte 1:1
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1208,6 +1296,21 @@
     let lastCloseCajaReport = null;
     let closeCajaPaper = '80mm';
 
+    let cropState = {
+      img: null,
+      naturalW: 1,
+      naturalH: 1,
+      baseScale: 1,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0,
+      mode: 'cover'
+    };
+
+    // ===== UTILIDADES BÁSICAS =====
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
@@ -1233,7 +1336,9 @@
 
     function playBeep(ok = true) {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = ok ? 'sine' : 'square';
@@ -1281,7 +1386,7 @@
           <defs>
             <linearGradient id="msGold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fde047"/>
-              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="50%" stop-color="#eab308"/>
               <stop offset="100%" stop-color="#f97316"/>
             </linearGradient>
             <linearGradient id="msSteel" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1407,7 +1512,7 @@
         document.getElementById('sidebar-user-role').textContent = matched.username;
         document.getElementById('sidebar-user-avatar').textContent = (matched.name || 'A')[0].toUpperCase();
         switchModule('pos');
-        refreshAll();
+        renderAll();
         playBeep(true);
         showToast(`Bienvenido, ${matched.name}`);
       } catch (renderErr) {}
@@ -1465,29 +1570,33 @@
       document.getElementById('header-subtitle').textContent = `${db.config.name} • ${s}`;
       closeSidebar();
 
-      if (mod === 'reportes') renderReports();
-      if (mod === 'config') renderConfig();
-      if (mod === 'inventario') renderInventoryTable();
-      if (mod === 'caja') renderCaja();
-      if (mod === 'historial') renderHistoryTable();
+      try {
+        if (mod === 'reportes') renderReports();
+        if (mod === 'config') renderConfig();
+        if (mod === 'inventario') renderInventoryTable();
+        if (mod === 'caja') renderCaja();
+        if (mod === 'historial') renderHistoryTable();
+      } catch (e) {}
     }
 
-    function refreshAll() {
-      updateCajaBadge();
-      renderPosCategories();
-      renderPosProducts();
-      renderTicket();
-      renderTicketClients();
-      renderProductsTable();
-      renderInventoryTable();
-      renderHistoryTable();
-      renderClientsTable();
-      renderCaja();
+    function renderAll() {
+      try { updateCajaBadge(); } catch (e) {}
+      try { renderPosCategories(); } catch (e) {}
+      try { renderPosProducts(); } catch (e) {}
+      try { renderTicket(); } catch (e) {}
+      try { renderTicketClients(); } catch (e) {}
+      try { renderProductsTable(); } catch (e) {}
+      try { renderInventoryTable(); } catch (e) {}
+      try { renderHistoryTable(); } catch (e) {}
+      try { renderClientsTable(); } catch (e) {}
+      try { renderCaja(); } catch (e) {}
       const heldBadge = document.getElementById('held-count-badge');
       if (heldBadge) heldBadge.textContent = (db.heldTickets || []).length;
       const nextEl = document.getElementById('ticket-next-num');
       if (nextEl) nextEl.textContent = '#' + String(db.nextTicketNumber || 1).padStart(4, '0');
     }
+
+    function refreshAll() { renderAll(); }
 
     // ===== CAJA =====
     function updateCajaBadge() {
@@ -1500,7 +1609,7 @@
           : 'px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 bg-red-500/20 text-red-300 border border-red-500/40';
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-red-400'}"></span> ${open ? 'Caja Abierta' : 'Caja Cerrada'}`;
       }
-      if (dot) dot.className = `w-2.5 h-2.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-red-500'}`;
+      if (dot) dot.className = `nav-badge w-2.5 h-2.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-red-500'}`;
     }
 
     function getShiftSummary() {
@@ -1518,8 +1627,6 @@
       const trPopular = shiftSales.filter(s => s.method === 'Transferencia' && s.bank === 'Popular').reduce((a, b) => a + Number(b.total || 0), 0);
       const transferTotal = shiftSales.filter(s => s.method === 'Transferencia').reduce((a, b) => a + Number(b.total || 0), 0);
       const totalExpenses = shiftExpenses.reduce((a, b) => a + Number(b.amount || 0), 0);
-
-      // Total en Caja = SOLO Venta en Efectivo - Gastos/Eventualidades (sin sumar Fondo Inicial)
       const totalInCaja = cashSales - totalExpenses;
 
       return {
@@ -1659,7 +1766,7 @@
       saveDB();
       if (descEl) descEl.value = '';
       if (amtEl) amtEl.value = '';
-      refreshAll();
+      renderAll();
       showToast(`Gasto registrado: ${fmtMoney(amount)}`);
       printExpenseReceipt(exp);
     }
@@ -1793,7 +1900,7 @@
     function renderPosProducts() {
       const grid = document.getElementById('pos-products-grid');
       if (!grid) return;
-      const q = (document.getElementById('pos-search-name').value || '').trim().toLowerCase();
+      const q = (document.getElementById('pos-search-name')?.value || '').trim().toLowerCase();
       const list = db.products.filter(p => {
         if (posActiveCat !== 'ALL' && p.catId !== posActiveCat) return false;
         if (q && !(p.name || '').toLowerCase().includes(q) && !(p.code || '').toLowerCase().includes(q)) return false;
@@ -1973,7 +2080,7 @@
         ncfType: document.getElementById('ticket-ncf-type').value,
         discount: document.getElementById('ticket-discount').value
       });
-      saveDB(); clearCurrentTicket(); closeModal('modal-hold-name'); refreshAll(); showToast(`Ticket en espera: ${ref}`);
+      saveDB(); clearCurrentTicket(); closeModal('modal-hold-name'); renderAll(); showToast(`Ticket en espera: ${ref}`);
     }
 
     function openHeldTicketsModal() {
@@ -2004,12 +2111,12 @@
       document.getElementById('ticket-ncf-type').value = h.ncfType || 'none';
       document.getElementById('ticket-discount').value = h.discount || 0;
       db.heldTickets = db.heldTickets.filter(x => x.id !== id);
-      saveDB(); closeModal('modal-held'); refreshAll(); showToast(`Ticket retomado: ${h.ref}`);
+      saveDB(); closeModal('modal-held'); renderAll(); showToast(`Ticket retomado: ${h.ref}`);
     }
 
     function deleteHeldTicket(id) {
       db.heldTickets = db.heldTickets.filter(x => x.id !== id);
-      saveDB(); openHeldTicketsModal(); refreshAll();
+      saveDB(); openHeldTicketsModal(); renderAll();
     }
 
     // ===== COBRO & RECIBO TÉRMICO =====
@@ -2073,7 +2180,7 @@
         voided: false
       };
       db.sales.unshift(sale);
-      saveDB(); closeModal('modal-checkout'); clearCurrentTicket(); refreshAll();
+      saveDB(); closeModal('modal-checkout'); clearCurrentTicket(); renderAll();
       playBeep(true); showToast(`Venta #${sale.ticketNumber} facturada`);
       printReceipt(sale);
     }
@@ -2138,6 +2245,198 @@
       }).join('');
     }
 
+    function openProductModal(id = '') {
+      const catSel = document.getElementById('prod-cat');
+      catSel.innerHTML = db.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-id').value = id;
+      document.getElementById('prod-image-data').value = '';
+      document.getElementById('modal-product-title').textContent = id ? 'Editar Producto' : 'Nuevo Producto';
+      if (id) {
+        const p = db.products.find(x => x.id === id);
+        if (p) {
+          document.getElementById('prod-code').value = p.code || '';
+          document.getElementById('prod-cat').value = p.catId || '';
+          document.getElementById('prod-name').value = p.name || '';
+          document.getElementById('prod-cost').value = p.cost || 0;
+          document.getElementById('prod-price').value = p.price || 0;
+          document.getElementById('prod-stock').value = p.stock || 0;
+          document.getElementById('prod-min').value = p.minStock || 3;
+          document.getElementById('prod-emoji').value = p.emoji || '';
+          document.getElementById('prod-image-data').value = p.image || '';
+        }
+      }
+      updateProductImagePreview();
+      openModal('modal-product');
+    }
+
+    function deleteProduct(id) { db.products = db.products.filter(p => p.id !== id); saveDB(); renderAll(); showToast('Producto eliminado'); }
+
+    function updateProductImagePreview() {
+      const dataUrl = document.getElementById('prod-image-data').value;
+      const img = document.getElementById('prod-image-preview');
+      const fallback = document.getElementById('prod-image-emoji-fallback');
+      const rmBtn = document.getElementById('prod-photo-remove-btn');
+      if (dataUrl) {
+        img.src = dataUrl; img.classList.remove('hidden'); fallback.classList.add('hidden'); rmBtn.classList.remove('hidden');
+      } else {
+        img.src = ''; img.classList.add('hidden'); fallback.textContent = (document.getElementById('prod-emoji').value || '⚙️').trim(); fallback.classList.remove('hidden'); rmBtn.classList.add('hidden');
+      }
+    }
+
+    function clearProductImage() {
+      document.getElementById('prod-image-data').value = '';
+      document.getElementById('prod-photo-upload').value = '';
+      document.getElementById('prod-photo-camera').value = '';
+      updateProductImagePreview();
+    }
+
+    // ===== EDITOR INTERACTIVO DE RECORTE 1:1 =====
+    function handleProductImageSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          openCrop1x1Editor(img, e.target.result);
+        };
+        img.onerror = function() {
+          showToast('No se pudo cargar la foto', 'error');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openCrop1x1Editor(img, dataUrl) {
+      const stage = document.getElementById('crop-stage');
+      const sourceImg = document.getElementById('crop-source-img');
+      if (!stage || !sourceImg) return;
+
+      cropState.img = img;
+      cropState.naturalW = img.naturalWidth || img.width || 1;
+      cropState.naturalH = img.naturalHeight || img.height || 1;
+      sourceImg.src = dataUrl;
+      openModal('modal-crop-1x1');
+
+      requestAnimationFrame(() => {
+        centerCropImage('cover');
+        bindCropDragEvents();
+      });
+    }
+
+    function centerCropImage(mode = 'cover') {
+      const stage = document.getElementById('crop-stage');
+      if (!stage || !cropState.img) return;
+      const stageSize = stage.clientWidth || 300;
+      const nw = cropState.naturalW;
+      const nh = cropState.naturalH;
+
+      cropState.mode = mode;
+      cropState.baseScale = mode === 'contain'
+        ? Math.min(stageSize / nw, stageSize / nh)
+        : Math.max(stageSize / nw, stageSize / nh);
+      cropState.zoom = 1;
+      cropState.offsetX = 0;
+      cropState.offsetY = 0;
+
+      const slider = document.getElementById('crop-zoom-slider');
+      if (slider) slider.value = '1';
+      renderCropTransform();
+    }
+
+    function setCropZoom(val) {
+      cropState.zoom = Math.max(1, Math.min(3, Number(val) || 1));
+      renderCropTransform();
+    }
+
+    function renderCropTransform() {
+      const sourceImg = document.getElementById('crop-source-img');
+      const label = document.getElementById('crop-zoom-label');
+      if (!sourceImg) return;
+      const scale = cropState.baseScale * cropState.zoom;
+      const w = cropState.naturalW * scale;
+      const h = cropState.naturalH * scale;
+      sourceImg.style.width = `${w}px`;
+      sourceImg.style.height = `${h}px`;
+      sourceImg.style.transform = `translate(calc(-50% + ${cropState.offsetX}px), calc(-50% + ${cropState.offsetY}px))`;
+      if (label) label.textContent = `${Math.round(cropState.zoom * 100)}%`;
+    }
+
+    function bindCropDragEvents() {
+      const stage = document.getElementById('crop-stage');
+      if (!stage || stage.dataset.bound === '1') return;
+      stage.dataset.bound = '1';
+
+      const onStart = (clientX, clientY) => {
+        cropState.dragging = true;
+        cropState.startX = clientX - cropState.offsetX;
+        cropState.startY = clientY - cropState.offsetY;
+      };
+      const onMove = (clientX, clientY) => {
+        if (!cropState.dragging) return;
+        cropState.offsetX = clientX - cropState.startX;
+        cropState.offsetY = clientY - cropState.startY;
+        renderCropTransform();
+      };
+      const onEnd = () => { cropState.dragging = false; };
+
+      stage.addEventListener('mousedown', e => onStart(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onEnd);
+
+      stage.addEventListener('touchstart', e => {
+        if (!e.touches || !e.touches[0]) return;
+        onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (!cropState.dragging || !e.touches || !e.touches[0]) return;
+        onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    function applyCrop1x1() {
+      const stage = document.getElementById('crop-stage');
+      if (!stage || !cropState.img) return;
+      const stageSize = stage.clientWidth || 300;
+      const outSize = 512;
+      const ratio = outSize / stageSize;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outSize;
+      canvas.height = outSize;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#0b0d12';
+      ctx.fillRect(0, 0, outSize, outSize);
+
+      const scale = cropState.baseScale * cropState.zoom;
+      const drawW = cropState.naturalW * scale * ratio;
+      const drawH = cropState.naturalH * scale * ratio;
+      const dx = (outSize / 2) + (cropState.offsetX * ratio) - (drawW / 2);
+      const dy = (outSize / 2) + (cropState.offsetY * ratio) - (drawH / 2);
+
+      ctx.drawImage(cropState.img, dx, dy, drawW, drawH);
+
+      document.getElementById('prod-image-data').value = canvas.toDataURL('image/jpeg', 0.86);
+      updateProductImagePreview();
+      closeModal('modal-crop-1x1');
+      showToast('Recorte 1:1 aplicado y centrado');
+    }
+
+    function openCategoryModal() { renderCategoriesManageList(); openModal('modal-category'); }
+    function renderCategoriesManageList() {
+      document.getElementById('categories-manage-list').innerHTML = db.categories.map(c => `
+        <div class="flex items-center justify-between p-2 rounded-lg bg-obsidian-900 border border-white/10">
+          <span class="font-bold text-white">${c.name}</span>
+          <button type="button" onclick="deleteCategory('${c.id}')" class="text-red-400 hover:text-red-300 px-2"><i class="fa-solid fa-trash-can"></i></button>
+        </div>`).join('');
+    }
+    function deleteCategory(id) { db.categories = db.categories.filter(c => c.id !== id); saveDB(); renderCategoriesManageList(); renderAll(); }
+
+    // ===== INVENTARIO =====
     function toggleInvLowStockFilter() { invLowStockOnly = !invLowStockOnly; renderInventoryTable(); }
     function clearInvLowStockFilter() { invLowStockOnly = false; renderInventoryTable(); }
     function resetInvFilters() {
@@ -2171,8 +2470,15 @@
       if (!p) return;
       p.stock = Math.max(0, p.stock + sign * qty);
       if (input) input.value = '';
-      saveDB(); refreshAll();
+      saveDB(); renderAll();
       showToast(`${sign > 0 ? '+' : '−'}${qty} en "${p.name}". Nuevo stock: ${p.stock}`);
+    }
+
+    function adjustStock(id, delta) {
+      const p = db.products.find(x => x.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, p.stock + delta);
+      saveDB(); renderAll();
     }
 
     function renderInventoryTable() {
@@ -2250,96 +2556,6 @@
           </td>
         </tr>`;
       }).join('');
-    }
-
-    function openProductModal(id = '') {
-      const catSel = document.getElementById('prod-cat');
-      catSel.innerHTML = db.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-      document.getElementById('product-form').reset();
-      document.getElementById('prod-id').value = id;
-      document.getElementById('prod-image-data').value = '';
-      document.getElementById('modal-product-title').textContent = id ? 'Editar Producto' : 'Nuevo Producto';
-      if (id) {
-        const p = db.products.find(x => x.id === id);
-        if (p) {
-          document.getElementById('prod-code').value = p.code || '';
-          document.getElementById('prod-cat').value = p.catId || '';
-          document.getElementById('prod-name').value = p.name || '';
-          document.getElementById('prod-cost').value = p.cost || 0;
-          document.getElementById('prod-price').value = p.price || 0;
-          document.getElementById('prod-stock').value = p.stock || 0;
-          document.getElementById('prod-min').value = p.minStock || 3;
-          document.getElementById('prod-emoji').value = p.emoji || '';
-          document.getElementById('prod-image-data').value = p.image || '';
-        }
-      }
-      updateProductImagePreview();
-      openModal('modal-product');
-    }
-
-    function deleteProduct(id) { db.products = db.products.filter(p => p.id !== id); saveDB(); refreshAll(); showToast('Producto eliminado'); }
-
-    function updateProductImagePreview() {
-      const dataUrl = document.getElementById('prod-image-data').value;
-      const img = document.getElementById('prod-image-preview');
-      const fallback = document.getElementById('prod-image-emoji-fallback');
-      const rmBtn = document.getElementById('prod-photo-remove-btn');
-      if (dataUrl) {
-        img.src = dataUrl; img.classList.remove('hidden'); fallback.classList.add('hidden'); rmBtn.classList.remove('hidden');
-      } else {
-        img.src = ''; img.classList.add('hidden'); fallback.textContent = (document.getElementById('prod-emoji').value || '⚙️').trim(); fallback.classList.remove('hidden'); rmBtn.classList.add('hidden');
-      }
-    }
-
-    function clearProductImage() {
-      document.getElementById('prod-image-data').value = '';
-      document.getElementById('prod-photo-upload').value = '';
-      document.getElementById('prod-photo-camera').value = '';
-      updateProductImagePreview();
-    }
-
-    function handleProductImageSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          try {
-            const maxDim = 480;
-            let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            document.getElementById('prod-image-data').value = canvas.toDataURL('image/jpeg', 0.78);
-            updateProductImagePreview();
-            showToast('Foto cargada');
-          } catch (err) { showToast('No se pudo cargar la foto', 'error'); }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function openCategoryModal() { renderCategoriesManageList(); openModal('modal-category'); }
-    function renderCategoriesManageList() {
-      document.getElementById('categories-manage-list').innerHTML = db.categories.map(c => `
-        <div class="flex items-center justify-between p-2 rounded-lg bg-obsidian-900 border border-white/10">
-          <span class="font-bold text-white">${c.name}</span>
-          <button type="button" onclick="deleteCategory('${c.id}')" class="text-red-400 hover:text-red-300 px-2"><i class="fa-solid fa-trash-can"></i></button>
-        </div>`).join('');
-    }
-    function deleteCategory(id) { db.categories = db.categories.filter(c => c.id !== id); saveDB(); renderCategoriesManageList(); refreshAll(); }
-
-    function adjustStock(id, delta) {
-      const p = db.products.find(x => x.id === id);
-      if (!p) return;
-      p.stock = Math.max(0, p.stock + delta);
-      saveDB(); refreshAll();
     }
 
     // ===== HISTORIAL =====
@@ -2447,7 +2663,7 @@
         if (p) p.stock = Number(p.stock || 0) + Number(item.qty || 0);
       });
       saveDB();
-      refreshAll();
+      renderAll();
       playBeep(true);
       showToast(`Ticket #${s.ticketNumber} anulado — Stock devuelto al inventario`);
     }
@@ -2458,7 +2674,7 @@
     function renderClientsTable() {
       const tbody = document.getElementById('clients-table-body');
       if (!tbody) return;
-      const q = (document.getElementById('client-search-input').value || '').trim().toLowerCase();
+      const q = (document.getElementById('client-search-input')?.value || '').trim().toLowerCase();
       const list = db.clients.filter(c => !q || c.name.toLowerCase().includes(q) || (c.rnc || '').toLowerCase().includes(q));
       tbody.innerHTML = list.map(c => `<tr class="hover:bg-white/5">
         <td class="p-3 font-bold text-white">${c.name}</td>
@@ -2488,7 +2704,7 @@
       openModal('modal-client');
     }
 
-    function deleteClient(id) { db.clients = db.clients.filter(c => c.id !== id); saveDB(); refreshAll(); }
+    function deleteClient(id) { db.clients = db.clients.filter(c => c.id !== id); saveDB(); renderAll(); }
 
     // ===== REPORTES =====
     function getFilteredReportSales() {
@@ -2528,7 +2744,6 @@
     }
 
     function renderReports() {
-      // Poblar filtro de usuarios dinámicamente
       const userSel = document.getElementById('rep-filter-user');
       if (userSel) {
         const prevUser = userSel.value || 'ALL';
@@ -2575,30 +2790,31 @@
       }
 
       if (typeof Chart === 'undefined') return;
+      try {
+        const byMethod = { Efectivo: 0, Tarjeta: 0, Transferencia: 0 };
+        const byProd = {};
+        activeSales.forEach(s => {
+          byMethod[s.method] = (byMethod[s.method] || 0) + Number(s.total || 0);
+          (s.items || []).forEach(i => { byProd[i.name] = (byProd[i.name] || 0) + Number(i.qty || 0); });
+        });
 
-      const byMethod = { Efectivo: 0, Tarjeta: 0, Transferencia: 0 };
-      const byProd = {};
-      activeSales.forEach(s => {
-        byMethod[s.method] = (byMethod[s.method] || 0) + Number(s.total || 0);
-        (s.items || []).forEach(i => { byProd[i.name] = (byProd[i.name] || 0) + Number(i.qty || 0); });
-      });
+        const ctx1 = document.getElementById('chart-payments');
+        if (chartPayments) chartPayments.destroy();
+        chartPayments = new Chart(ctx1, {
+          type: 'doughnut',
+          data: { labels: Object.keys(byMethod), datasets: [{ data: Object.values(byMethod), backgroundColor: ['#facc15', '#38bdf8', '#10b981'], borderWidth: 0 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+        });
 
-      const ctx1 = document.getElementById('chart-payments');
-      if (chartPayments) chartPayments.destroy();
-      chartPayments = new Chart(ctx1, {
-        type: 'doughnut',
-        data: { labels: Object.keys(byMethod), datasets: [{ data: Object.values(byMethod), backgroundColor: ['#facc15', '#38bdf8', '#10b981'], borderWidth: 0 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } } }
-      });
-
-      const topEntries = Object.entries(byProd).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      const ctx2 = document.getElementById('chart-top-products');
-      if (chartTopProducts) chartTopProducts.destroy();
-      chartTopProducts = new Chart(ctx2, {
-        type: 'bar',
-        data: { labels: topEntries.map(e => e[0].slice(0, 18)), datasets: [{ label: 'Unidades', data: topEntries.map(e => e[1]), backgroundColor: '#d4af37', borderRadius: 6 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#cbd5e1' } }, y: { ticks: { color: '#cbd5e1' }, beginAtZero: true } } }
-      });
+        const topEntries = Object.entries(byProd).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const ctx2 = document.getElementById('chart-top-products');
+        if (chartTopProducts) chartTopProducts.destroy();
+        chartTopProducts = new Chart(ctx2, {
+          type: 'bar',
+          data: { labels: topEntries.map(e => e[0].slice(0, 18)), datasets: [{ label: 'Unidades', data: topEntries.map(e => e[1]), backgroundColor: '#eab308', borderRadius: 6 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#cbd5e1' } }, y: { ticks: { color: '#cbd5e1' }, beginAtZero: true } } }
+        });
+      } catch (chartErr) {}
     }
 
     function exportSalesCSV() {
@@ -2628,20 +2844,6 @@
       showToast(`CSV exportado (${list.length} ventas)`);
     }
 
-    function exportSalesCSV() {
-      const headers = ['Ticket', 'Fecha', 'Cliente', 'RNC', 'NCF', 'Pago', 'Banco', 'Estado', 'Subtotal', 'Descuento', 'Total'];
-      const rows = db.sales.map(s => [s.ticketNumber, s.date, `"${(s.clientName || '').replace(/"/g, '""')}"`, s.clientRnc || '', s.ncf || '', s.method, s.bank || '', (s.status === 'anulado' || s.voided) ? 'Anulado' : 'Activo', s.subtotal.toFixed(2), s.discAmt.toFixed(2), s.total.toFixed(2)].join(','));
-      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ventas_mexicansystem_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('CSV exportado correctamente');
-    }
-
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2662,7 +2864,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed || !Array.isArray(parsed.products)) throw new Error('Formato inválido');
           db = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DB)), parsed);
-          saveDB(); renderBrandLogos(); populateLoginUsers(); refreshAll(); renderConfig();
+          saveDB(); renderBrandLogos(); populateLoginUsers(); renderAll(); renderConfig();
           showToast('Respaldo restaurado correctamente');
         } catch (err) {
           showToast('Archivo de respaldo inválido', 'error');
@@ -2757,7 +2959,7 @@
           };
           if (id) { const idx = db.products.findIndex(x => x.id === id); if (idx >= 0) db.products[idx] = data; }
           else db.products.unshift(data);
-          saveDB(); closeModal('modal-product'); refreshAll(); showToast('Producto guardado');
+          saveDB(); closeModal('modal-product'); renderAll(); showToast('Producto guardado');
         });
 
         document.getElementById('category-form').addEventListener('submit', e => {
@@ -2766,7 +2968,7 @@
           if (!name) return;
           db.categories.push({ id: uid('c'), name });
           document.getElementById('cat-name-input').value = '';
-          saveDB(); renderCategoriesManageList(); refreshAll();
+          saveDB(); renderCategoriesManageList(); renderAll();
         });
 
         document.getElementById('client-form').addEventListener('submit', e => {
@@ -2781,7 +2983,7 @@
           };
           if (id) { const idx = db.clients.findIndex(x => x.id === id); if (idx >= 0) db.clients[idx] = data; }
           else db.clients.unshift(data);
-          saveDB(); closeModal('modal-client'); refreshAll(); showToast('Cliente guardado');
+          saveDB(); closeModal('modal-client'); renderAll(); showToast('Cliente guardado');
         });
 
         document.getElementById('user-form').addEventListener('submit', e => {
