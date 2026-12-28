@@ -128,6 +128,92 @@
     @media (min-width: 768px) {
       .pos-left-col {
         height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      #pos-products-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      html, body {
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #app, main {
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #view-pos {
+        display: flex;
+        flex-direction: column;
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px) !important;
+      }
+      .pos-left-col {
+        display: flex;
+        flex-direction: column;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        flex: none !important;
+        margin-bottom: 12px;
+      }
+      #pos-products-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        gap: 10px !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 180px !important;
+        flex: none !important;
+        overflow: visible !important;
+      }
+      .pos-product-card {
+        height: auto !important;
+        min-height: 0 !important;
+      }
+      .pos-product-img-wrap {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        height: auto;
+        flex-shrink: 0;
+      }
+      #pos-pagination {
+        position: relative !important;
+        z-index: 2 !important;
+        margin-top: 10px !important;
+        margin-bottom: 12px !important;
+        flex-shrink: 0 !important;
+      }
+      .pos-ticket-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        flex: none !important;
+        margin-top: 8px !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px) !important;
+      }
+      .pos-ticket-footer {
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
       }
     }
 
