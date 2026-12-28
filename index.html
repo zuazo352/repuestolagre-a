@@ -2,7 +2,7 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>MexicanSystem Repuestos — POS & Facturación</title>
 
   <!-- Tailwind CSS -->
@@ -52,35 +52,37 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100dvh;
+      height: 100dvh;
       overflow: hidden;
       background-color: #050608;
       color: #f8fafc;
       font-family: 'Inter', system-ui, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     /* Fondo oscuro #050608 con marca de agua SVG continua 420x420 de repuestos mecánicos */
     .mech-bg {
       background-color: #050608;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Pistón --%3E%3Cg transform='translate(24,22) rotate(-18)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='10' y='8' width='36' height='32' rx='4'/%3E%3Cline x1='10' y1='16' x2='46' y2='16'/%3E%3Cline x1='10' y1='22' x2='46' y2='22'/%3E%3Ccircle cx='28' cy='31' r='4'/%3E%3Cpath d='M23,40 L20,76 L36,76 L33,40 Z'/%3E%3Ccircle cx='28' cy='80' r='10'/%3E%3Ccircle cx='28' cy='80' r='5'/%3E%3C/g%3E%3C!-- Llave mecánica --%3E%3Cg transform='translate(110,36) rotate(35)' stroke='%23d4af37' stroke-opacity='0.10' stroke-width='2'%3E%3Cpath d='M12,18 L70,18'/%3E%3Cpath d='M12,26 L70,26'/%3E%3Cpath d='M12,18 A10,10 0 1,0 12,26'/%3E%3Cpath d='M70,18 A10,10 0 1,1 70,26'/%3E%3C/g%3E%3C!-- Disco de freno de moto --%3E%3Cg transform='translate(210,18)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Ccircle cx='34' cy='34' r='30'/%3E%3Ccircle cx='34' cy='34' r='18'/%3E%3Ccircle cx='34' cy='34' r='8'/%3E%3Ccircle cx='34' cy='11' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='50' cy='18' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='57' cy='34' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='50' cy='50' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='34' cy='57' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='18' cy='50' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='11' cy='34' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3C/g%3E%3C!-- Amortiguador --%3E%3Cg transform='translate(335,14) rotate(12)' stroke='%23d4af37' stroke-opacity='0.10' stroke-width='2'%3E%3Ccircle cx='18' cy='10' r='6'/%3E%3Cline x1='18' y1='16' x2='18' y2='86'/%3E%3Cpath d='M8,28 L28,34 L8,40 L28,46 L8,52 L28,58 L8,64 L28,70'/%3E%3Crect x='11' y='72' width='14' height='12' rx='2'/%3E%3Ccircle cx='18' cy='90' r='6'/%3E%3C/g%3E%3C!-- Batería --%3E%3Cg transform='translate(28,150)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='4' y='14' width='66' height='44' rx='4'/%3E%3Crect x='14' y='8' width='12' height='6'/%3E%3Crect x='48' y='8' width='12' height='6'/%3E%3Cpath d='M16,28 L24,28 M20,24 L20,32 M50,28 L58,28'/%3E%3Cpath d='M40,26 L34,38 L42,38 L36,50' stroke='%23d4af37' stroke-opacity='0.12'/%3E%3C/g%3E%3C!-- Engranajes --%3E%3Cg transform='translate(140,145)' stroke='%2394a3b8' stroke-opacity='0.10' stroke-width='2'%3E%3Ccircle cx='28' cy='28' r='16'/%3E%3Ccircle cx='28' cy='28' r='7'/%3E%3Cpath d='M28,6 L28,12 M28,44 L28,50 M6,28 L12,28 M44,28 L50,28 M12,12 L17,17 M39,39 L44,44 M44,12 L39,17 M17,39 L12,44'/%3E%3Ccircle cx='58' cy='50' r='10' stroke='%23d4af37' stroke-opacity='0.10'/%3E%3Ccircle cx='58' cy='50' r='4' stroke='%23d4af37' stroke-opacity='0.10'/%3E%3C/g%3E%3C!-- Junta de culata --%3E%3Cg transform='translate(245,148) rotate(-6)' stroke='%2394a3b8' stroke-opacity='0.10' stroke-width='2'%3E%3Crect x='4' y='8' width='126' height='42' rx='8'/%3E%3Ccircle cx='26' cy='29' r='13'/%3E%3Ccircle cx='58' cy='29' r='13'/%3E%3Ccircle cx='90' cy='29' r='13'/%3E%3Ccircle cx='116' cy='29' r='7'/%3E%3Ccircle cx='10' cy='14' r='2'/%3E%3Ccircle cx='124' cy='14' r='2'/%3E%3Ccircle cx='10' cy='44' r='2'/%3E%3Ccircle cx='124' cy='44' r='2'/%3E%3C/g%3E%3C!-- Bomba de gasolina --%3E%3Cg transform='translate(28,255)' stroke='%23d4af37' stroke-opacity='0.10' stroke-width='2'%3E%3Crect x='8' y='10' width='36' height='54' rx='4'/%3E%3Crect x='14' y='18' width='24' height='16' rx='2'/%3E%3Cpath d='M44,24 L56,28 L56,56 C56,62 48,62 48,54 L48,38'/%3E%3Cline x1='2' y1='64' x2='50' y2='64'/%3E%3C/g%3E%3C!-- Aceitera --%3E%3Cg transform='translate(115,270) rotate(-8)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Cpath d='M12,32 L46,32 L54,48 L12,48 Z'/%3E%3Cpath d='M52,36 L76,22 L76,26'/%3E%3Cpath d='M12,34 L4,28 L4,44 L12,44'/%3E%3Ccircle cx='80' cy='32' r='2.5' fill='%23d4af37' fill-opacity='0.12'/%3E%3C/g%3E%3C!-- Correa con poleas --%3E%3Cg transform='translate(230,245)' stroke='%2394a3b8' stroke-opacity='0.10' stroke-width='2'%3E%3Ccircle cx='22' cy='22' r='16'/%3E%3Ccircle cx='22' cy='22' r='5'/%3E%3Ccircle cx='66' cy='58' r='20'/%3E%3Ccircle cx='66' cy='58' r='6'/%3E%3Cpath d='M10,10 L78,42 M12,34 L52,74' stroke-dasharray='4 3'/%3E%3C/g%3E%3C!-- Bujía --%3E%3Cg transform='translate(345,255) rotate(28)' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='10' y='4' width='12' height='12' rx='2'/%3E%3Crect x='6' y='16' width='20' height='26' rx='2'/%3E%3Crect x='9' y='42' width='14' height='18'/%3E%3Cline x1='9' y1='48' x2='23' y2='48'/%3E%3Cline x1='9' y1='54' x2='23' y2='54'/%3E%3Cpath d='M16,60 L16,68 L22,68'/%3E%3C/g%3E%3C!-- Tuerca hexagonal --%3E%3Cg transform='translate(46,356)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Cpolygon points='20,4 34,12 34,28 20,36 6,28 6,12'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3C/g%3E%3C!-- Tornillo roscado --%3E%3Cg transform='translate(128,348) rotate(22)' stroke='%23d4af37' stroke-opacity='0.10' stroke-width='2'%3E%3Crect x='4' y='6' width='28' height='10' rx='2'/%3E%3Crect x='11' y='16' width='14' height='34'/%3E%3Cline x1='11' y1='23' x2='25' y2='21'/%3E%3Cline x1='11' y1='30' x2='25' y2='28'/%3E%3Cline x1='11' y1='37' x2='25' y2='35'/%3E%3Cline x1='11' y1='44' x2='25' y2='42'/%3E%3C/g%3E%3C!-- Alicate --%3E%3Cg transform='translate(215,342) rotate(-18)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Cpath d='M16,26 L10,6 M22,26 L28,6'/%3E%3Ccircle cx='19' cy='28' r='4'/%3E%3Cpath d='M15,32 C10,44 6,54 8,66 M23,32 C28,44 32,54 30,66'/%3E%3C/g%3E%3C!-- Destornillador --%3E%3Cg transform='translate(320,348) rotate(-42)' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='8' y='4' width='12' height='26' rx='5'/%3E%3Cline x1='14' y1='30' x2='14' y2='66'/%3E%3Cpolygon points='11,66 17,66 15,74 13,74'/%3E%3C/g%3E%3C!-- Tuerca pequeña extra --%3E%3Cg transform='translate(362,158)' stroke='%2394a3b8' stroke-opacity='0.10' stroke-width='1.8'%3E%3Cpolygon points='14,2 25,8 25,20 14,26 3,20 3,8'/%3E%3Ccircle cx='14' cy='14' r='4.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(24,22) rotate(-18)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Crect x='10' y='8' width='36' height='32' rx='4'/%3E%3Cline x1='10' y1='16' x2='46' y2='16'/%3E%3Cline x1='10' y1='22' x2='46' y2='22'/%3E%3Ccircle cx='28' cy='31' r='4'/%3E%3Cpath d='M23,40 L20,76 L36,76 L33,40 Z'/%3E%3Ccircle cx='28' cy='80' r='10'/%3E%3Ccircle cx='28' cy='80' r='5'/%3E%3C/g%3E%3Cg transform='translate(110,36) rotate(35)' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='2'%3E%3Cpath d='M12,18 L70,18'/%3E%3Cpath d='M12,26 L70,26'/%3E%3Cpath d='M12,18 A10,10 0 1,0 12,26'/%3E%3Cpath d='M70,18 A10,10 0 1,1 70,26'/%3E%3C/g%3E%3Cg transform='translate(210,18)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Ccircle cx='34' cy='34' r='30'/%3E%3Ccircle cx='34' cy='34' r='18'/%3E%3Ccircle cx='34' cy='34' r='8'/%3E%3Ccircle cx='34' cy='11' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='50' cy='18' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='57' cy='34' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='50' cy='50' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='34' cy='57' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='18' cy='50' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='11' cy='34' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%2394a3b8' fill-opacity='0.10'/%3E%3C/g%3E%3Cg transform='translate(335,14) rotate(12)' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='2'%3E%3Ccircle cx='18' cy='10' r='6'/%3E%3Cline x1='18' y1='16' x2='18' y2='86'/%3E%3Cpath d='M8,28 L28,34 L8,40 L28,46 L8,52 L28,58 L8,64 L28,70'/%3E%3Crect x='11' y='72' width='14' height='12' rx='2'/%3E%3Ccircle cx='18' cy='90' r='6'/%3E%3C/g%3E%3Cg transform='translate(28,150)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Crect x='4' y='14' width='66' height='44' rx='4'/%3E%3Crect x='14' y='8' width='12' height='6'/%3E%3Crect x='48' y='8' width='12' height='6'/%3E%3Cpath d='M16,28 L24,28 M20,24 L20,32 M50,28 L58,28'/%3E%3Cpath d='M40,26 L34,38 L42,38 L36,50' stroke='%23d4af37' stroke-opacity='0.12'/%3E%3C/g%3E%3Cg transform='translate(140,145)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Ccircle cx='28' cy='28' r='16'/%3E%3Ccircle cx='28' cy='28' r='7'/%3E%3Cpath d='M28,6 L28,12 M28,44 L28,50 M6,28 L12,28 M44,28 L50,28 M12,12 L17,17 M39,39 L44,44 M44,12 L39,17 M17,39 L12,44'/%3E%3Ccircle cx='58' cy='50' r='10' stroke='%23d4af37' stroke-opacity='0.11'/%3E%3Ccircle cx='58' cy='50' r='4' stroke='%23d4af37' stroke-opacity='0.11'/%3E%3C/g%3E%3Cg transform='translate(245,148) rotate(-6)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='4' y='8' width='126' height='42' rx='8'/%3E%3Ccircle cx='26' cy='29' r='13'/%3E%3Ccircle cx='58' cy='29' r='13'/%3E%3Ccircle cx='90' cy='29' r='13'/%3E%3Ccircle cx='116' cy='29' r='7'/%3E%3Ccircle cx='10' cy='14' r='2'/%3E%3Ccircle cx='124' cy='14' r='2'/%3E%3Ccircle cx='10' cy='44' r='2'/%3E%3Ccircle cx='124' cy='44' r='2'/%3E%3C/g%3E%3Cg transform='translate(28,255)' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='8' y='10' width='36' height='54' rx='4'/%3E%3Crect x='14' y='18' width='24' height='16' rx='2'/%3E%3Cpath d='M44,24 L56,28 L56,56 C56,62 48,62 48,54 L48,38'/%3E%3Cline x1='2' y1='64' x2='50' y2='64'/%3E%3C/g%3E%3Cg transform='translate(115,270) rotate(-8)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Cpath d='M12,32 L46,32 L54,48 L12,48 Z'/%3E%3Cpath d='M52,36 L76,22 L76,26'/%3E%3Cpath d='M12,34 L4,28 L4,44 L12,44'/%3E%3Ccircle cx='80' cy='32' r='2.5' fill='%23d4af37' fill-opacity='0.12'/%3E%3C/g%3E%3Cg transform='translate(230,245)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='2'%3E%3Ccircle cx='22' cy='22' r='16'/%3E%3Ccircle cx='22' cy='22' r='5'/%3E%3Ccircle cx='66' cy='58' r='20'/%3E%3Ccircle cx='66' cy='58' r='6'/%3E%3Cpath d='M10,10 L78,42 M12,34 L52,74' stroke-dasharray='4 3'/%3E%3C/g%3E%3Cg transform='translate(345,255) rotate(28)' stroke='%23d4af37' stroke-opacity='0.12' stroke-width='2'%3E%3Crect x='10' y='4' width='12' height='12' rx='2'/%3E%3Crect x='6' y='16' width='20' height='26' rx='2'/%3E%3Crect x='9' y='42' width='14' height='18'/%3E%3Cline x1='9' y1='48' x2='23' y2='48'/%3E%3Cline x1='9' y1='54' x2='23' y2='54'/%3E%3Cpath d='M16,60 L16,68 L22,68'/%3E%3C/g%3E%3Cg transform='translate(46,356)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Cpolygon points='20,4 34,12 34,28 20,36 6,28 6,12'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3C/g%3E%3Cg transform='translate(128,348) rotate(22)' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='2'%3E%3Crect x='4' y='6' width='28' height='10' rx='2'/%3E%3Crect x='11' y='16' width='14' height='34'/%3E%3Cline x1='11' y1='23' x2='25' y2='21'/%3E%3Cline x1='11' y1='30' x2='25' y2='28'/%3E%3Cline x1='11' y1='37' x2='25' y2='35'/%3E%3Cline x1='11' y1='44' x2='25' y2='42'/%3E%3C/g%3E%3Cg transform='translate(215,342) rotate(-18)' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='2'%3E%3Cpath d='M16,26 L10,6 M22,26 L28,6'/%3E%3Ccircle cx='19' cy='28' r='4'/%3E%3Cpath d='M15,32 C10,44 6,54 8,66 M23,32 C28,44 32,54 30,66'/%3E%3C/g%3E%3Cg transform='translate(320,348) rotate(-42)' stroke='%23d4af37' stroke-opacity='0.12' stroke-width='2'%3E%3Crect x='8' y='4' width='12' height='26' rx='5'/%3E%3Cline x1='14' y1='30' x2='14' y2='66'/%3E%3Cpolygon points='11,66 17,66 15,74 13,74'/%3E%3C/g%3E%3Cg transform='translate(362,158)' stroke='%2394a3b8' stroke-opacity='0.11' stroke-width='1.8'%3E%3Cpolygon points='14,2 25,8 25,20 14,26 3,20 3,8'/%3E%3Ccircle cx='14' cy='14' r='4.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
       background-size: 420px 420px;
       background-repeat: repeat;
     }
 
     /* Recuadros en negro translúcido con alto contraste */
     .card-dark {
-      background: rgba(12, 14, 18, 0.62);
+      background: rgba(12, 14, 18, 0.58);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
     }
 
     .card-solid-dark {
-      background: rgba(10, 12, 16, 0.9);
+      background: rgba(10, 12, 16, 0.92);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.38);
+      border: 1px solid rgba(212, 175, 55, 0.42);
     }
 
     /* Login aislado */
@@ -88,8 +90,9 @@
       position: fixed;
       inset: 0;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       z-index: 9999;
+      background-color: #050608;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -97,27 +100,67 @@
       overflow-y: auto;
     }
 
-    /* App principal oculta hasta login */
+    /* App principal oculta hasta iniciar sesión */
     #app {
       display: none;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
+      min-height: 100dvh;
       overflow: hidden;
       position: relative;
+      flex-direction: column;
     }
 
-    /* Sidebar fijo colapsable */
+    /* Safe-Area Fix para iPad Safari y GitHub Pages */
+    #view-pos {
+      min-height: 0;
+      height: 100%;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+    }
+
+    .pos-left-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    }
+
+    #pos-pagination {
+      flex-shrink: 0;
+      margin-top: 8px;
+      margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    }
+
+    .pos-ticket-panel {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - env(safe-area-inset-bottom, 0px) - 24px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    }
+
+    #ticket-items-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .pos-ticket-footer {
+      flex-shrink: 0;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    }
+
+    /* Sidebar colapsable */
     #sidebar {
       position: fixed;
       top: 0;
       left: 0;
       width: 250px;
-      height: 100vh;
+      height: 100dvh;
       z-index: 50;
-      background: rgba(8, 10, 14, 0.95);
+      background: rgba(8, 10, 14, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-right: 1px solid rgba(212, 175, 55, 0.28);
+      border-right: 1px solid rgba(212, 175, 55, 0.3);
       transform: translateX(-100%);
       transition: transform 0.25s ease;
       display: flex;
@@ -151,7 +194,7 @@
       font-size: 11px;
       padding: 12px 6px;
       border-radius: 0 10px 10px 0;
-      box-shadow: 2px 4px 16px rgba(212, 175, 55, 0.4);
+      box-shadow: 2px 4px 16px rgba(212, 175, 55, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-left: none;
       cursor: pointer;
@@ -160,36 +203,36 @@
     .btn-gold {
       background: linear-gradient(135deg, #fde047 0%, #d4af37 60%, #b89428 100%);
       color: #050608;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
       transition: transform 0.1s ease, filter 0.15s ease;
     }
     .btn-gold:active { transform: scale(0.98); filter: brightness(0.95); }
 
     .pos-product-card {
-      background: rgba(12, 14, 18, 0.62);
+      background: rgba(12, 14, 18, 0.58);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0.85rem;
-      padding: 0.55rem;
+      padding: 0.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
       min-height: 0;
     }
     .pos-product-card:hover {
-      border-color: rgba(250, 204, 21, 0.65);
+      border-color: rgba(250, 204, 21, 0.7);
       background: rgba(20, 24, 32, 0.72);
     }
     .pos-product-card:active { transform: scale(0.97); }
 
     .pos-product-img-wrap {
       flex: 1 1 auto;
-      min-height: 72px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -231,12 +274,12 @@
     }
     .scan-error {
       border-color: #ef4444 !important;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.45) !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.48) !important;
       animation: scanShake 0.3s ease;
     }
     .scan-ok {
       border-color: #10b981 !important;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45) !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.48) !important;
     }
   </style>
 </head>
@@ -245,10 +288,10 @@
   <!-- LOGIN AISLADO -->
   <div id="login-screen" class="mech-bg">
     <div class="w-full max-w-sm card-solid-dark rounded-2xl p-6 shadow-2xl">
-      <div id="login-logo-container" class="flex flex-col items-center justify-center mb-4"></div>
+      <div id="login-logo-container" class="flex flex-col items-center justify-center mb-3"></div>
 
-      <div class="flex justify-center mb-3">
-        <span class="px-4 py-1 rounded-full border border-gold-400/70 text-gold-300 text-xs font-extrabold tracking-widest uppercase bg-black/40">
+      <div class="flex justify-center mb-2">
+        <span class="px-4 py-1 rounded-full border border-gold-400/75 text-gold-300 text-xs font-extrabold tracking-widest uppercase bg-black/50">
           REPUESTOS
         </span>
       </div>
@@ -287,9 +330,9 @@
           </div>
         </div>
 
-        <!-- Teclado numérico táctil (oculto por defecto) -->
+        <!-- Teclado numérico táctil (OCULTO por defecto) -->
         <div id="loginKeypad" style="display:none; grid-template-columns: repeat(3, 1fr); gap: 8px;"
-          class="p-2.5 rounded-xl bg-black/70 border border-gold-500/35 mt-2">
+          class="p-2.5 rounded-xl bg-black/75 border border-gold-500/35 mt-2">
           <button type="button" onclick="keypadPress('1')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white font-bold text-base active:scale-95">1</button>
           <button type="button" onclick="keypadPress('2')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white font-bold text-base active:scale-95">2</button>
           <button type="button" onclick="keypadPress('3')" class="py-2.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white font-bold text-base active:scale-95">3</button>
@@ -305,7 +348,7 @@
           <button type="button" onclick="closeLoginKeypad()" class="col-span-3 py-1.5 rounded-lg bg-obsidian-700/80 hover:bg-obsidian-600 text-gold-300 text-xs font-bold tracking-wide">Listo</button>
         </div>
 
-        <p id="login-error" class="hidden text-center text-xs font-semibold text-red-400 bg-red-950/50 border border-red-500/30 rounded-lg py-1.5 px-2"></p>
+        <p id="login-error" class="hidden text-center text-xs font-semibold text-red-400 bg-red-950/60 border border-red-500/35 rounded-lg py-1.5 px-2"></p>
 
         <button type="submit" class="w-full py-3 rounded-xl btn-gold text-sm flex items-center justify-center gap-2 mt-1">
           <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
@@ -318,7 +361,7 @@
     </div>
   </div>
 
-  <!-- APP PRINCIPAL -->
+  <!-- BOTÓN FLOTANTE Y MENÚ LATERAL -->
   <button id="floating-menu-tab" type="button" onclick="toggleSidebar()" title="Abrir Menú">MENÚ</button>
   <div id="sidebar-backdrop" onclick="closeSidebar()"></div>
 
@@ -375,7 +418,8 @@
     </div>
   </aside>
 
-  <div id="app" class="flex-col">
+  <!-- APP PRINCIPAL -->
+  <div id="app">
     <header class="h-12 shrink-0 px-3 flex items-center justify-between card-dark border-b border-white/10 rounded-none">
       <div class="flex items-center gap-2.5 min-w-0">
         <button type="button" onclick="toggleSidebar()"
@@ -399,8 +443,9 @@
 
     <main class="flex-1 min-h-0 overflow-hidden relative">
       <!-- 1. POS VENTA -->
-      <section id="module-pos" class="module-view h-full p-2.5 flex flex-col md:flex-row gap-2.5 overflow-hidden">
-        <div class="flex-1 md:w-[68%] min-w-0 flex flex-col gap-2 overflow-hidden">
+      <section id="view-pos" class="module-view flex flex-col md:flex-row gap-2.5 p-2.5 overflow-hidden">
+        <!-- Columna izquierda: Búsqueda, categorías, productos 4x2 y paginación -->
+        <div class="pos-left-col flex-1 md:w-[68%] min-w-0 gap-2 overflow-hidden">
           <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
             <div class="relative flex-1 min-w-[140px]">
               <i class="fa-solid fa-magnifying-glass text-gold-400 absolute left-3 top-1/2 -translate-y-1/2 text-xs"></i>
@@ -422,7 +467,7 @@
           <div id="pos-categories" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 pb-0.5"></div>
           <div id="pos-products-grid" class="flex-1 min-h-0 grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-2 overflow-y-auto md:overflow-hidden"></div>
 
-          <div id="pos-pagination" class="shrink-0 flex items-center justify-between px-2 py-1 rounded-xl card-dark">
+          <div id="pos-pagination" class="flex items-center justify-between px-2 py-1.5 rounded-xl card-dark">
             <button type="button" id="pos-prev-btn" onclick="changePosPage(-1)"
               class="px-3 py-1 rounded-lg bg-obsidian-800/80 hover:bg-gold-500/20 border border-white/10 text-xs font-bold text-white disabled:opacity-35 disabled:cursor-not-allowed">
               ◀ Anterior
@@ -435,8 +480,8 @@
           </div>
         </div>
 
-        <!-- Ticket de Venta fijo a la derecha -->
-        <div class="md:w-[32%] md:min-w-[290px] md:max-w-[380px] shrink-0 card-dark rounded-2xl p-3 flex flex-col gap-2 overflow-hidden">
+        <!-- Columna derecha: Ticket de Venta -->
+        <div class="pos-ticket-panel md:w-[32%] md:min-w-[290px] md:max-w-[380px] shrink-0 card-dark rounded-2xl p-3 gap-2 overflow-hidden">
           <div class="flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
               <i class="fa-solid fa-receipt text-gold-400"></i>
@@ -473,9 +518,9 @@
             </select>
           </div>
 
-          <div id="ticket-items-list" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1 border-y border-white/10 py-2"></div>
+          <div id="ticket-items-list" class="space-y-1.5 pr-1 border-y border-white/10 py-2"></div>
 
-          <div class="shrink-0 space-y-1.5">
+          <div class="pos-ticket-footer space-y-1.5">
             <div class="flex items-center justify-between text-xs text-gray-200">
               <span>Artículos: <strong id="ticket-items-count" class="text-white">0</strong></span>
               <span>Subtotal: <strong id="ticket-subtotal" class="text-white">RD$ 0.00</strong></span>
@@ -507,14 +552,14 @@
       </section>
 
       <!-- 2. CAJA -->
-      <section id="module-caja" class="module-view hidden h-full p-4 overflow-y-auto">
+      <section id="view-caja" class="module-view hidden h-full p-4 overflow-y-auto pb-20">
         <div class="max-w-3xl mx-auto space-y-4">
           <div id="caja-status-card" class="card-dark rounded-2xl p-5"></div>
         </div>
       </section>
 
       <!-- 3. PRODUCTOS -->
-      <section id="module-productos" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden">
+      <section id="view-productos" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden pb-16">
         <div class="flex flex-wrap items-center justify-between gap-2 card-dark rounded-xl p-2.5 shrink-0">
           <div class="flex flex-wrap items-center gap-2 flex-1">
             <input id="prod-search-input" type="text" placeholder="Buscar por código o nombre..." oninput="renderProductsTable()"
@@ -549,7 +594,7 @@
       </section>
 
       <!-- 4. INVENTARIO -->
-      <section id="module-inventario" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden">
+      <section id="view-inventario" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden pb-16">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 shrink-0">
           <div id="inv-card-total" onclick="clearInvLowStockFilter()" title="Ver todos los artículos"
             class="card-dark rounded-xl p-3 flex items-center justify-between cursor-pointer hover:border-gold-400/60 transition">
@@ -586,7 +631,7 @@
             class="min-w-[180px] px-3 py-2 rounded-lg bg-obsidian-900/90 border border-gold-500/35 text-gold-300 text-xs font-semibold focus:outline-none focus:border-gold-400">
             <option value="ALL">Todas las categorías</option>
           </select>
-          <button type="button" onclick="resetInvFilters()" title="Limpiar filtros de inventario"
+          <button type="button" onclick="resetInvFilters()" title="Limpiar filtros"
             class="px-3 py-2 rounded-lg bg-obsidian-800 hover:bg-gold-500/20 border border-white/10 text-gold-300 text-xs font-bold">
             <i class="fa-solid fa-rotate-left"></i>
           </button>
@@ -610,7 +655,7 @@
       </section>
 
       <!-- 5. HISTORIAL -->
-      <section id="module-historial" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden">
+      <section id="view-historial" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden pb-16">
         <div class="flex flex-wrap items-center justify-between gap-2 card-dark rounded-xl p-2.5 shrink-0">
           <input id="hist-search-input" type="text" placeholder="Buscar por # factura, NCF o cliente..." oninput="renderHistoryTable()"
             class="flex-1 min-w-[200px] px-3 py-2 rounded-lg bg-obsidian-900/90 border border-white/15 text-white text-xs focus:outline-none focus:border-gold-400" />
@@ -635,7 +680,7 @@
       </section>
 
       <!-- 6. CLIENTES -->
-      <section id="module-clientes" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden">
+      <section id="view-clientes" class="module-view hidden h-full p-3 flex flex-col gap-3 overflow-hidden pb-16">
         <div class="flex flex-wrap items-center justify-between gap-2 card-dark rounded-xl p-2.5 shrink-0">
           <input id="client-search-input" type="text" placeholder="Buscar cliente por nombre o RNC/Cédula..." oninput="renderClientsTable()"
             class="flex-1 min-w-[200px] px-3 py-2 rounded-lg bg-obsidian-900/90 border border-white/15 text-white text-xs focus:outline-none focus:border-gold-400" />
@@ -661,7 +706,7 @@
       </section>
 
       <!-- 7. REPORTES -->
-      <section id="module-reportes" class="module-view hidden h-full p-3 overflow-y-auto space-y-3">
+      <section id="view-reportes" class="module-view hidden h-full p-3 overflow-y-auto space-y-3 pb-24">
         <div class="flex flex-wrap items-center justify-between gap-2 card-dark rounded-xl p-3">
           <div>
             <h2 class="text-sm font-extrabold text-white">Resumen de Ventas y Reportes</h2>
@@ -693,7 +738,7 @@
       </section>
 
       <!-- 8. CONFIGURACIONES -->
-      <section id="module-config" class="module-view hidden h-full p-3 overflow-y-auto space-y-3">
+      <section id="view-config" class="module-view hidden h-full p-3 overflow-y-auto space-y-3 pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div class="card-dark rounded-2xl p-4 space-y-3">
             <h3 class="text-sm font-extrabold text-gold-300 flex items-center gap-2"><i class="fa-solid fa-store"></i> Datos del Negocio y Marca</h3>
@@ -725,7 +770,7 @@
               </div>
               <div class="pt-1">
                 <label class="text-gray-300 block mb-1">Logo Personalizado (Login, Menú y Recibo)</label>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <input id="cfg-logo-upload" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
                   <button type="button" onclick="document.getElementById('cfg-logo-upload').click()"
                     class="px-3 py-2 rounded-lg bg-obsidian-800 hover:bg-gold-500/20 border border-gold-500/40 text-gold-300 font-semibold">
@@ -744,6 +789,19 @@
           <div class="card-dark rounded-2xl p-4 space-y-3">
             <h3 class="text-sm font-extrabold text-gold-300 flex items-center gap-2"><i class="fa-solid fa-file-invoice"></i> Secuencias NCF (DGII)</h3>
             <div id="cfg-ncf-list" class="space-y-2 text-xs"></div>
+
+            <div class="pt-3 border-t border-white/10 space-y-2">
+              <h4 class="text-xs font-extrabold text-gold-300 flex items-center gap-2"><i class="fa-solid fa-database"></i> Respaldo de Datos (JSON)</h4>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-lg bg-sky-600/30 hover:bg-sky-600/50 border border-sky-400/50 text-sky-200 font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-download"></i> Exportar Respaldo
+                </button>
+                <input id="cfg-restore-file" type="file" accept="application/json" class="hidden" onchange="importBackupJSON(event)" />
+                <button type="button" onclick="document.getElementById('cfg-restore-file').click()" class="px-3 py-2 rounded-lg bg-amber-600/30 hover:bg-amber-600/50 border border-gold-400/50 text-gold-200 font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-upload"></i> Restaurar Respaldo
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="card-dark rounded-2xl p-4 space-y-3 lg:col-span-2">
@@ -793,7 +851,7 @@
                 <i class="fa-solid fa-trash-can"></i> Quitar
               </button>
             </div>
-            <p class="text-[10px] text-gray-400">Se guarda comprimida en localStorage sin alterar el fondo.</p>
+            <p class="text-[10px] text-gray-400">Se guarda comprimida en localStorage (máx. 480px).</p>
           </div>
         </div>
 
@@ -985,7 +1043,6 @@
     let chartPayments = null;
     let chartTopProducts = null;
 
-    // ===== UTILIDADES BÁSICAS =====
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
@@ -1024,22 +1081,15 @@
       } catch (e) {}
     }
 
-    // ===== PERSISTENCIA =====
     function loadDB() {
       try {
         const raw = localStorage.getItem(DB_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           db = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DB)), parsed);
-          if (!Array.isArray(db.users) || db.users.length === 0) {
-            db.users = JSON.parse(JSON.stringify(DEFAULT_DB.users));
-          }
-          if (!Array.isArray(db.categories) || db.categories.length === 0) {
-            db.categories = JSON.parse(JSON.stringify(DEFAULT_DB.categories));
-          }
-          if (!Array.isArray(db.products)) {
-            db.products = JSON.parse(JSON.stringify(DEFAULT_DB.products));
-          }
+          if (!Array.isArray(db.users) || db.users.length === 0) db.users = JSON.parse(JSON.stringify(DEFAULT_DB.users));
+          if (!Array.isArray(db.categories) || db.categories.length === 0) db.categories = JSON.parse(JSON.stringify(DEFAULT_DB.categories));
+          if (!Array.isArray(db.products)) db.products = JSON.parse(JSON.stringify(DEFAULT_DB.products));
           if (!Array.isArray(db.heldTickets)) db.heldTickets = [];
           if (!Array.isArray(db.sales)) db.sales = [];
           if (!Array.isArray(db.clients)) db.clients = [];
@@ -1056,7 +1106,6 @@
       try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
     }
 
-    // ===== LOGOS SVG =====
     function getBrandSvg(heightPx = 56) {
       return `
         <svg viewBox="0 0 360 90" style="height:${heightPx}px;width:auto;" xmlns="http://www.w3.org/2000/svg">
@@ -1092,7 +1141,6 @@
       }
     }
 
-    // ===== LOGIN & TECLADO NUMÉRICO (GLOBALES) =====
     function populateLoginUsers() {
       const sel = document.getElementById('loginUser');
       if (!sel) return;
@@ -1158,7 +1206,6 @@
       const pass = (passEl ? passEl.value : '').trim();
 
       let matched = (db.users || []).find(u => u.username.toLowerCase() === username && String(u.pass) === pass);
-      // Respaldo garantizado para admin / 0811
       if (!matched && username === 'admin' && pass === '0811') {
         matched = { id: 'u1', name: 'Administrador', username: 'admin', pass: '0811' };
       }
@@ -1178,8 +1225,7 @@
       window.closeLoginKeypad();
 
       document.getElementById('login-screen').style.display = 'none';
-      const app = document.getElementById('app');
-      app.style.display = 'flex';
+      document.getElementById('app').style.display = 'flex';
       document.getElementById('floating-menu-tab').style.display = 'block';
 
       document.getElementById('sidebar-user-name').textContent = matched.name;
@@ -1203,7 +1249,6 @@
       if (passEl) passEl.value = '';
     };
 
-    // ===== SIDEBAR & NAVEGACIÓN =====
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('sidebar-backdrop').classList.toggle('open');
@@ -1228,7 +1273,7 @@
     function switchModule(mod) {
       activeModule = mod;
       document.querySelectorAll('.module-view').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById('module-' + mod);
+      const target = document.getElementById('view-' + mod);
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1266,7 +1311,6 @@
       if (nextEl) nextEl.textContent = '#' + String(db.nextTicketNumber || 1).padStart(4, '0');
     }
 
-    // ===== CAJA =====
     function updateCajaBadge() {
       const open = !!(db.caja && db.caja.open);
       const badge = document.getElementById('header-caja-badge');
@@ -1318,7 +1362,6 @@
       saveDB(); updateCajaBadge(); renderCaja(); showToast('Caja cerrada');
     }
 
-    // ===== POS VENTA =====
     function renderPosCategories() {
       const wrap = document.getElementById('pos-categories');
       if (!wrap) return;
@@ -1418,7 +1461,6 @@
       if (input) input.focus();
     }
 
-    // ===== TICKET / CARRITO =====
     function addToCart(productId) {
       const p = db.products.find(x => x.id === productId);
       if (!p) return;
@@ -1502,7 +1544,6 @@
       document.getElementById('ticket-client-name').value = c ? c.name : '';
     }
 
-    // ===== CLIENTES EN ESPERA =====
     function holdCurrentTicket() {
       if (cart.length === 0) { showToast('El ticket está vacío', 'warning'); return; }
       document.getElementById('hold-name-input').value = document.getElementById('ticket-client-name').value || '';
@@ -1521,11 +1562,7 @@
         ncfType: document.getElementById('ticket-ncf-type').value,
         discount: document.getElementById('ticket-discount').value
       });
-      saveDB();
-      clearCurrentTicket();
-      closeModal('modal-hold-name');
-      refreshAll();
-      showToast(`Ticket en espera: ${ref}`);
+      saveDB(); clearCurrentTicket(); closeModal('modal-hold-name'); refreshAll(); showToast(`Ticket en espera: ${ref}`);
     }
 
     function openHeldTicketsModal() {
@@ -1564,16 +1601,13 @@
       saveDB(); openHeldTicketsModal(); refreshAll();
     }
 
-    // ===== COBRO & RECIBO TÉRMICO =====
     function openCheckoutModal() {
       if (cart.length === 0) { showToast('Agrega al menos un artículo', 'warning'); return; }
       const { total } = getTicketTotals();
       document.getElementById('checkout-total-display').textContent = fmtMoney(total);
       document.getElementById('checkout-received').value = total.toFixed(2);
       document.getElementById('checkout-method').value = 'Efectivo';
-      onCheckoutMethodChange();
-      updateCheckoutChange();
-      openModal('modal-checkout');
+      onCheckoutMethodChange(); updateCheckoutChange(); openModal('modal-checkout');
     }
 
     function onCheckoutMethodChange() {
@@ -1621,12 +1655,8 @@
         cashier: currentUser ? currentUser.username : 'admin'
       };
       db.sales.unshift(sale);
-      saveDB();
-      closeModal('modal-checkout');
-      clearCurrentTicket();
-      refreshAll();
-      playBeep(true);
-      showToast(`Venta #${sale.ticketNumber} facturada`);
+      saveDB(); closeModal('modal-checkout'); clearCurrentTicket(); refreshAll();
+      playBeep(true); showToast(`Venta #${sale.ticketNumber} facturada`);
       printReceipt(sale);
     }
 
@@ -1660,7 +1690,6 @@
       setTimeout(() => { window.print(); area.classList.add('hidden'); }, 150);
     }
 
-    // ===== PRODUCTOS =====
     function renderProductsTable() {
       const tbody = document.getElementById('products-table-body');
       if (!tbody) return;
@@ -1686,19 +1715,10 @@
       }).join('');
     }
 
-    function toggleInvLowStockFilter() {
-      invLowStockOnly = !invLowStockOnly;
-      renderInventoryTable();
-    }
-
-    function clearInvLowStockFilter() {
-      invLowStockOnly = false;
-      renderInventoryTable();
-    }
-
+    function toggleInvLowStockFilter() { invLowStockOnly = !invLowStockOnly; renderInventoryTable(); }
+    function clearInvLowStockFilter() { invLowStockOnly = false; renderInventoryTable(); }
     function resetInvFilters() {
-      invLowStockOnly = false;
-      invHighlightId = '';
+      invLowStockOnly = false; invHighlightId = '';
       const s = document.getElementById('inv-search');
       const c = document.getElementById('inv-filter-cat');
       if (s) s.value = '';
@@ -1709,38 +1729,26 @@
     function handleInvBarcodeEnter(raw) {
       const code = (raw || '').trim().toLowerCase();
       if (!code) return;
-      const found = db.products.find(p =>
-        (p.code || '').trim().toLowerCase() === code ||
-        (p.barcode || '').trim().toLowerCase() === code
-      );
+      const found = db.products.find(p => (p.code || '').trim().toLowerCase() === code || (p.barcode || '').trim().toLowerCase() === code);
       if (found) {
-        invHighlightId = found.id;
-        playBeep(true);
-        renderInventoryTable();
+        invHighlightId = found.id; playBeep(true); renderInventoryTable();
         const row = document.getElementById('inv-row-' + found.id);
         if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => { invHighlightId = ''; renderInventoryTable(); }, 2500);
       } else {
-        playBeep(false);
-        showToast('CÓDIGO NO ENCONTRADO', 'error');
+        playBeep(false); showToast('CÓDIGO NO ENCONTRADO', 'error');
       }
     }
 
     function applyBulkStock(id, sign) {
       const input = document.getElementById('inv-bulk-' + id);
       const qty = Math.abs(parseInt(input ? input.value : '', 10));
-      if (!qty || isNaN(qty)) {
-        showToast('Ingresa una cantidad válida', 'warning');
-        if (input) input.focus();
-        return;
-      }
+      if (!qty || isNaN(qty)) { showToast('Ingresa una cantidad válida', 'warning'); if (input) input.focus(); return; }
       const p = db.products.find(x => x.id === id);
       if (!p) return;
-      const delta = sign * qty;
-      p.stock = Math.max(0, p.stock + delta);
+      p.stock = Math.max(0, p.stock + sign * qty);
       if (input) input.value = '';
-      saveDB();
-      refreshAll();
+      saveDB(); refreshAll();
       showToast(`${sign > 0 ? '+' : '−'}${qty} en "${p.name}". Nuevo stock: ${p.stock}`);
     }
 
@@ -1758,12 +1766,10 @@
       const selectedCat = catSel ? catSel.value : 'ALL';
       const q = (document.getElementById('inv-search')?.value || '').trim().toLowerCase();
 
-      // KPI globales de alerta
       const globalLowCount = db.products.filter(p => p.stock <= p.minStock).length;
       const badge = document.getElementById('sidebar-low-badge');
       if (badge) { badge.textContent = globalLowCount; badge.classList.toggle('hidden', globalLowCount === 0); }
 
-      // Highlight tarjeta filtro Stock Bajo / Agotado
       const lowCard = document.getElementById('inv-card-low');
       const lowTag = document.getElementById('inv-low-active-tag');
       if (lowCard) {
@@ -1773,19 +1779,15 @@
       }
       if (lowTag) lowTag.classList.toggle('hidden', !invLowStockOnly);
 
-      // Productos filtrados por categoría (para KPI de inversión)
       const byCat = selectedCat === 'ALL' ? db.products : db.products.filter(p => p.catId === selectedCat);
       const catInvestment = byCat.reduce((s, p) => s + (Number(p.cost || 0) * Number(p.stock || 0)), 0);
       const catObj = db.categories.find(c => c.id === selectedCat);
       const catLabel = selectedCat === 'ALL' ? 'Todas las categorías' : (catObj ? catObj.name : 'Categoría');
 
-      // Filtro final (categoría + búsqueda + stock bajo)
       const list = byCat.filter(p => {
         if (invLowStockOnly && p.stock > p.minStock) return false;
         if (!q) return true;
-        return (p.name || '').toLowerCase().includes(q) ||
-          (p.code || '').toLowerCase().includes(q) ||
-          (p.barcode || '').toLowerCase().includes(q);
+        return (p.name || '').toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
       });
 
       document.getElementById('inv-stat-total').textContent = byCat.length;
@@ -1795,7 +1797,7 @@
       if (subEl) subEl.textContent = `Inversión: ${catLabel}`;
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-400">No hay artículos que coincidan con el filtro seleccionado</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-400">No hay artículos que coincidan con el filtro</td></tr>`;
         return;
       }
 
@@ -1852,10 +1854,7 @@
       openModal('modal-product');
     }
 
-    function deleteProduct(id) {
-      db.products = db.products.filter(p => p.id !== id);
-      saveDB(); refreshAll(); showToast('Producto eliminado');
-    }
+    function deleteProduct(id) { db.products = db.products.filter(p => p.id !== id); saveDB(); refreshAll(); showToast('Producto eliminado'); }
 
     function updateProductImagePreview() {
       const dataUrl = document.getElementById('prod-image-data').value;
@@ -2025,6 +2024,35 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast('CSV exportado correctamente');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respaldo_mexicansystem_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON exportado');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.products)) throw new Error('Formato inválido');
+          db = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DB)), parsed);
+          saveDB(); renderBrandLogos(); populateLoginUsers(); refreshAll(); renderConfig();
+          showToast('Respaldo restaurado correctamente');
+        } catch (err) {
+          showToast('Archivo de respaldo inválido', 'error');
+        }
+      };
+      reader.readAsText(file);
     }
 
     function renderConfig() {
