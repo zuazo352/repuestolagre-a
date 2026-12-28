@@ -115,7 +115,44 @@
     #view-pos {
       min-height: 0;
       height: 100%;
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    }
+
+    .pos-left-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: 0;
+    }
+
+    @media (min-width: 768px) {
+      .pos-left-col {
+        height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    #pos-pagination {
+      flex-shrink: 0;
+      margin-top: 8px;
+      margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+    }
+
+    .pos-ticket-panel {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - env(safe-area-inset-bottom, 0px) - 24px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+    }
+
+    #ticket-items-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .pos-ticket-footer {
+      flex-shrink: 0;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
     }
 
     .pos-left-col {
@@ -242,10 +279,11 @@
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0.85rem;
-      padding: 0.5rem;
+      padding: 0.45rem;
       display: flex;
       flex-direction: column;
-      height: auto;
+      height: 100%;
+      min-height: 0;
       justify-content: space-between;
       cursor: pointer;
       transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
@@ -257,19 +295,22 @@
     }
     .pos-product-card:active { transform: scale(0.97); }
 
-    /* Cuadro 1:1 real y amplio para fotos de productos en POS Venta */
+    /* Cuadro 1:1 centrado que se ajusta al alto disponible de la fila 4x2 */
     .pos-product-img-wrap {
-      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 100%;
       aspect-ratio: 1 / 1;
       height: auto;
-      flex-shrink: 0;
+      width: auto;
+      max-width: 100%;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       padding: 0;
-      border-radius: 0.7rem;
+      border-radius: 0.65rem;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
@@ -566,16 +607,16 @@
           </div>
 
           <div id="pos-categories" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 pb-0.5"></div>
-          <div id="pos-products-grid" class="flex-1 min-h-0 grid grid-cols-2 lg:grid-cols-4 gap-2 overflow-y-auto content-start pr-1"></div>
+          <div id="pos-products-grid" class="flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-4 md:grid-rows-2 gap-2.5 overflow-y-auto md:overflow-hidden pr-1"></div>
 
-          <div id="pos-pagination" class="flex items-center justify-between px-2 py-1.5 rounded-xl card-dark">
+          <div id="pos-pagination" class="flex items-center justify-center gap-4 px-3 py-2 rounded-xl card-dark">
             <button type="button" id="pos-prev-btn" onclick="changePosPage(-1)"
-              class="px-3 py-1 rounded-lg bg-obsidian-800/80 hover:bg-gold-500/20 border border-white/10 text-xs font-bold text-white disabled:opacity-35 disabled:cursor-not-allowed">
+              class="px-3.5 py-1.5 rounded-lg bg-obsidian-800/80 hover:bg-gold-500/20 border border-white/10 text-xs font-bold text-white disabled:opacity-35 disabled:cursor-not-allowed">
               ◀ Anterior
             </button>
             <span id="pos-page-info" class="text-xs font-bold text-gold-300">Página 1 de 1</span>
             <button type="button" id="pos-next-btn" onclick="changePosPage(1)"
-              class="px-3 py-1 rounded-lg bg-obsidian-800/80 hover:bg-gold-500/20 border border-white/10 text-xs font-bold text-white disabled:opacity-35 disabled:cursor-not-allowed">
+              class="px-3.5 py-1.5 rounded-lg bg-obsidian-800/80 hover:bg-gold-500/20 border border-white/10 text-xs font-bold text-white disabled:opacity-35 disabled:cursor-not-allowed">
               Siguiente ▶
             </button>
           </div>
