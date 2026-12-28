@@ -631,8 +631,8 @@
   <div id="sidebar-backdrop" onclick="closeSidebar()"></div>
 
   <aside id="sidebar">
-    <div class="p-3.5 border-b border-white/10 flex items-center justify-between gap-2">
-      <div id="sidebar-logo-container" class="flex items-center gap-2 min-w-0"></div>
+    <div class="px-3 py-3.5 border-b border-white/10 flex items-center justify-between gap-2">
+      <div id="sidebar-logo-container" class="flex-1 min-w-0 flex items-center justify-center pr-1.5"></div>
       <button type="button" onclick="closeSidebar()" title="Ocultar menú"
         class="w-8 h-8 rounded-lg bg-obsidian-800 hover:bg-gold-500/20 border border-gold-500/35 text-gold-300 flex items-center justify-center shrink-0">
         <i class="fa-solid fa-angles-left text-xs"></i>
@@ -1614,9 +1614,12 @@
     }
 
     // ===== LOGOS SVG =====
-    function getBrandSvg(heightPx = 56) {
+    function getBrandSvg(heightPx = 56, responsiveFull = false) {
+      const svgStyle = responsiveFull
+        ? 'width:100%;max-width:190px;height:auto;display:block;margin:0 auto;'
+        : `height:${heightPx}px;width:auto;display:block;margin:0 auto;`;
       return `
-        <svg viewBox="0 0 360 90" style="height:${heightPx}px;width:auto;" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 360 90" style="${svgStyle}" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="msGold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fde047"/>
@@ -1642,10 +1645,10 @@
       const sidebarLogo = document.getElementById('sidebar-logo-container');
       if (db.config && db.config.receiptLogo) {
         if (loginLogo) loginLogo.innerHTML = `<img src="${db.config.receiptLogo}" alt="Logo" class="max-h-20 w-auto object-contain rounded-lg" />`;
-        if (sidebarLogo) sidebarLogo.innerHTML = `<img src="${db.config.receiptLogo}" alt="Logo" class="h-8 w-auto object-contain rounded" /><span class="text-xs font-extrabold text-gold-300 truncate">${db.config.name}</span>`;
+        if (sidebarLogo) sidebarLogo.innerHTML = `<img src="${db.config.receiptLogo}" alt="Logo" class="w-full max-w-[180px] max-h-14 object-contain mx-auto block rounded" />`;
       } else {
         if (loginLogo) loginLogo.innerHTML = getBrandSvg(68);
-        if (sidebarLogo) sidebarLogo.innerHTML = `<div class="truncate">${getBrandSvg(28)}</div>`;
+        if (sidebarLogo) sidebarLogo.innerHTML = getBrandSvg(0, true);
       }
     }
 
